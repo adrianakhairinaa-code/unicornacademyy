@@ -1,0 +1,324 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Jersey+20&family=Jersey+25&display=swap');
+
+body { margin: 0; background: #fff8fb; overflow-x: hidden; }
+.main-container { width: 1440px; margin: 0 auto; }
+
+/* Liquid Glass Navbar */
+.glass-navbar {
+    position: fixed; 
+    width: 100%; /* Tukar dari 1440px kepada 100% */
+    top: 0;
+    left: 0;
+    height: 80px;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding: 0 60px; 
+    box-sizing: border-box; /* Penting supaya padding tidak merosakkan lebar */
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(4px); 
+    -webkit-backdrop-filter: blur(4px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+/* Container untuk dropdown */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Kotak menu 8 butang */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+    z-index: 1000;
+    border-radius: 8px;
+    padding: 10px 0;
+}
+
+/* Style setiap pautan watak dalam dropdown */
+.dropdown-content a {
+    color: #333;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+}
+
+.dropdown-content a:hover {
+    background-color: #fde4f0; /* Warna pink tema anda */
+    color: #8c1a48;
+}
+
+/* Tunjukkan menu bila hover */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.nav-links { display: flex; list-style: none; gap: 40px; align-items: center; }
+.nav-links a { text-decoration: none; color: #000; font-family: 'Poppins', sans-serif; font-weight: 600; transition: 0.3s; }
+.nav-links a:hover { color: #D4006A; }
+
+.cta-btn { background: #D4006A; color: white; border: none; padding: 12px 24px; border-radius: 999px; cursor: pointer; transition: 0.3s; }
+.cta-btn:hover { transform: scale(1.05); background: #b00058; }
+
+.hero { 
+    /* HAPUSKAN property background dari sini */
+    /* background: url('images/v5_2.png') no-repeat center center/cover; */
+    
+    position: relative; 
+    height: 800px; 
+    display: flex; 
+    flex-direction: column;
+    align-items: center; 
+    justify-content: center; 
+    text-align: center;
+    color: #fff;
+    z-index: 1; /* Pastikan hero di atas */
+    overflow: hidden;
+}
+
+/* MENGGUNAKAN PSEUDO-ELEMENT UNTUK BACKGROUND BER-OPACITY */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Tetapkan gambar latar belakang di sini */
+    background: url('images/v5_2.png') no-repeat center center/cover;
+    
+    /* 1. Tetapkan OPACITY KEPADA 80% (0.8) */
+    opacity: 0.7; 
+    
+    /* 2. Tambah BOKEH/BLUR (Pilihan, tapi disarankan utk kesan dreamy) */
+    /* filter: blur(3px); */ 
+    
+    /* 3. Pastikan ia berada di lapisan paling bawah */
+    z-index: -1; 
+}
+
+/* Gaya untuk Logo Typo supaya kekal 100% jelas */
+.hero-logo-top,
+.hero-logo-bottom {
+    position: relative;
+    z-index: 2; /* Lebih tinggi dari pseudo-element background */
+    opacity: 1 !important; /* Pastikan ia solid */
+    filter: none !important; /* Tiada blur pada logo */
+}
+.hero-logo-top {
+    max-width: 500px; /* Tukar dari 700px kepada 500px (atau lebih kecil) */
+    width: 80%;
+    height: auto;
+    margin-bottom: -10px; /* Laraskan supaya jarak antara dua baris nampak seimbang */
+    z-index: 2;
+}
+
+.hero-logo-bottom {
+    max-width: 350px; /* Tukar dari 500px kepada 350px */
+    width: 60%;
+    height: auto;
+    margin-bottom: 30px; 
+    z-index: 2;
+}
+/* Divider */
+.divider-heading { height: 100px; display: flex; align-items: center; justify-content: center; background: #fff; }
+.divider-heading h2 { font-family: 'Jersey 20', sans-serif; font-size: 48px; color: #EE83B9; margin: 0; }
+
+/* Character Showcase */
+.character-showcase { 
+    background: #FDEAF3; 
+    position: relative; 
+    height: 600px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    overflow: hidden; 
+}
+
+.bg-decorative-text {
+    position: absolute; 
+    top: 50%; 
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    width: 100%; 
+    text-align: center;
+    font-family: 'Jersey 25', sans-serif; 
+    font-size: 150px; 
+    letter-spacing: 0.15em; 
+    color: #EE83B9; 
+    opacity: 0.4; 
+    text-shadow: 10px 10px 0px rgba(255, 255, 255, 0.5); 
+    z-index: 1; 
+    pointer-events: none;
+    line-height: 0.9;
+}
+
+/* Character Cards Grid Section */
+.cards-section { 
+    padding: 50px 20px; 
+    background: #fff8fb; 
+    margin-top: 80px; 
+}
+
+.character-flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px; /* Kurangkan gap untuk jimat ruang */
+    max-width: 900px; /* Tetapkan had lebar supaya 3 kotak muat */
+    margin: 50px auto;
+}
+
+.char-card-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 250px; /* Tetapkan lebar tetap untuk setiap kad */
+    margin-bottom: 40px;
+}
+
+.char-card {
+    background: #ffeef5;
+    border-radius: 15px;
+    width: 250px; /* Sama dengan width wrapper */
+    height: 100px; /* Kecilkan tinggi kotak supaya tidak terlalu besar */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.char-card img {
+    width: 140px; /* Kecilkan sedikit gambar supaya tidak melimpah */
+    height: auto;
+    position: absolute;
+    bottom: 0;
+    transition: 0.3s;
+}
+.large-char {
+    width: 180px !important; /* Anda boleh tukar nilai ini kepada 210px atau 220px jika mahu lebih besar */
+    height: auto !important;
+    bottom: 0px; 
+}
+
+/* Satu gaya sahaja untuk teks nama */
+.char-card-wrapper p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #EE83B9;
+    margin-top: 15px; 
+    font-weight: 700;
+}
+/* Height Scaling - now much larger */
+.x-small { height: 200px; } 
+.small   { height: 250px; } 
+.medium  { height: 300px; } 
+.large   { height: 350px; } 
+.x-large { height: 400px; } /* The center character is now very large */
+/* Netflix Section */
+.netflix-section { 
+    padding: 0px 50px 80px 50px; /* Tukar padding atas kepada 0px */
+    text-align: center; 
+    background: #fff8fb; 
+    margin-top: -50px; /* Tambah margin-top negatif untuk tarik seksyen ke atas */
+}
+.section-title { font-family: 'Jersey 20', sans-serif; font-size: 48px; color: #EE83B9; margin-bottom: 40px; }
+.poster-container { display: flex; justify-content: center; gap: 40px; }
+.poster-container img { 
+    width: 300px; border-radius: 15px; cursor: pointer; 
+    transition: transform 0.3s ease; 
+}
+.poster-container img:hover { transform: scale(1.05); }
+
+/* Footer */
+footer { 
+    text-align: center; padding: 40px; border-top: 1px solid #eee;
+    background: #fff; font-family: 'Poppins', sans-serif; 
+}
+.social-icons { display: flex; gap: 20px; justify-content: center; margin-top: 15px; }
+.social-icons a { text-decoration: none; color: #555; font-size: 14px; transition: 0.3s; }
+.social-icons a:hover { color: #D4006A; }
+.tap-btn {
+    /* Base Styles */
+    background: rgba(255, 70, 162, 0.2); /* #FF46A2 at 20% */
+    color: #D4006A;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    padding: 14px 40px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    
+    /* Liquid Glass Effect */
+    backdrop-filter: blur(2px) saturate(180%);
+    -webkit-backdrop-filter: blur(2px) saturate(180%);
+    
+    /* Drop Shadow */
+    box-shadow: 0 4px 4px 2px rgba(212, 0, 106, 0.25);
+    
+    /* Transitions */
+    transition: all 0.3s ease;
+}
+
+.tap-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 6px 2px rgba(212, 0, 106, 0.35);
+}
+.netflix-pink-box {
+    background: #ffeef5; /* Warna pink anda */
+    padding: 40px;       /* Jarak antara poster dengan tepi kotak pink */
+    border-radius: 0px; /* Sudut bulat untuk kotak besar */
+    margin: 0 auto;
+    max-width: 1700px;   /* Hadkan lebar kotak supaya nampak kemas */
+}
+
+.poster-container { 
+    display: flex; 
+    justify-content: center; 
+    gap: 40px; 
+}
+
+.poster-container img { 
+    width: 300px; 
+    border-radius: 15px; 
+    cursor: pointer; 
+    transition: transform 0.3s ease; 
+}
+
+.poster-container img:hover { transform: scale(1.05); }
+/* Buang gaya default link */
+.char-link {
+    text-decoration: none;
+    color: inherit; /* Ikut warna asal teks */
+    display: block; /* Supaya ia ambil ruang kad */
+    transition: transform 0.3s ease; /* Kesan 'pop' bila hover */
+}
+
+/* Tambah kesan hover (bila mouse lalu) */
+.char-link:hover .char-card-wrapper {
+    transform: scale(1.05); /* Kad akan membesar sedikit */
+    cursor: pointer;
+}
+
+/* Pastikan link menutupi keseluruhan kad */
+.char-link {
+    display: block;
+    position: relative;
+    z-index: 999; /* Pastikan ia berada di atas semua elemen lain */
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Pastikan kad di dalam link tidak menghalang klik */
+.char-card-wrapper {
+    position: relative;
+    z-index: 1;
+}

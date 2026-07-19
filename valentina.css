@@ -1,0 +1,691 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Jersey+20&family=Jersey+25&display=swap');
+
+body { margin: 0; background: #fff8fb; overflow-x: hidden; font-family: 'Poppins', sans-serif; }
+.main-container { width: 1440px; margin: 0 auto; }
+
+/* Liquid Glass Navbar - Kekal */
+.glass-navbar {
+    position: fixed; 
+    width: 100%; 
+    top: 0;
+    left: 0;
+    height: 80px;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding: 0 60px; 
+    box-sizing: border-box; 
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(4px); 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+/* Kotak menu 8 butang */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+    z-index: 1000;
+    border-radius: 8px;
+    padding: 10px 0;
+}
+
+/* Style setiap pautan watak dalam dropdown */
+.dropdown-content a {
+    color: #333;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+}
+
+.dropdown-content a:hover {
+    background-color: #fde4f0; /* Warna pink tema anda */
+    color: #8c1a48;
+}
+
+/* Tunjukkan menu bila hover */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.hero { 
+    position: relative; 
+    /* Tukar height: auto kepada min-height untuk kawal ketinggian background */
+    min-height: 700px; 
+    width: 1500px; 
+    margin: 0 auto; 
+    display: flex; 
+    flex-direction: column;
+    justify-content: flex-start; 
+    align-items: flex-start; 
+    
+    /* Laraskan padding untuk beri ruang kepada kandungan */
+    padding-top: 150px; 
+    padding-bottom: 120px; /* Tambah padding bawah untuk panjangkan lagi background */
+    padding-left: 60px; 
+    
+    color: #fff;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%; /* Sekarang ia akan mengikut min-height hero */
+    background: url('images/val.png') no-repeat center top/cover;
+    opacity: 0.8; 
+    z-index: -1; 
+}
+
+/* Mengatur imej dan butang */
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Sejajar ke kiri */
+    gap: 20px;               /* Jarak antara imej dan butang */
+    z-index: 2;
+}
+
+.hero-logo-top {
+    max-width: 500px;
+    width: 80%;
+    height: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.tap-btn {
+    background: rgba(255, 70, 162, 0.2);
+    color: #D4006A;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    padding: 14px 40px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tap-btn:hover { background: rgba(255, 0, 128, 0.4); }
+
+/* Lain-lain (Nav, Divider) - Kekal */
+.nav-links { display: flex; list-style: none; gap: 40px; align-items: center; }
+.nav-links a { text-decoration: none; color: #000; font-weight: 600; transition: 0.3s; }
+.nav-links a:hover { color: #D4006A; }
+.cta-btn { background: #D4006A; color: white; border: none; padding: 12px 24px; border-radius: 999px; cursor: pointer; }
+.divider-heading { height: 100px; display: flex; align-items: center; justify-content: center; background: #fff; }
+.divider-heading h2 { font-family: 'Jersey 20', sans-serif; font-size: 48px; color: #EE83B9; margin: 0; }
+/* SCROLL TICKER */
+.scroll-text { 
+    width: 100%; 
+    overflow: hidden; 
+    white-space: nowrap; 
+    padding: 10px 0; 
+}
+
+.scroll-content { 
+    display: inline-block; 
+    animation: scroll 15s linear infinite; 
+}
+
+/* Tetapkan saiz imej supaya konsisten */
+.scroll-img { 
+    height: 20px; /* Laraskan ketinggian mengikut kesesuaian imej anda */
+    margin-right: 50px; /* Jarak antara imej */
+    vertical-align: middle;
+}
+
+@keyframes scroll { 
+    0% { transform: translateX(0); } 
+    100% { transform: translateX(-50%); } 
+}
+/* Memastikan seksyen galeri statik */
+.gallery-section {
+    text-align: center;
+    padding: 50px 20px;
+    overflow: hidden; /* Menghilangkan scrollbar */
+}
+
+/* Gallery Section Styling */
+.gallery-title {
+    font-family: 'Jersey 25', sans-serif;
+    font-size: 60px;
+    color: #472b1a;
+    /* Ubah nilai ini. 300px sebelum ini terlalu jauh, cuba 50px atau 80px */
+    margin-bottom: 80px; 
+    display: block;
+}
+
+.container {
+    position: relative;
+    width: 300px;
+    margin: 0 auto;
+    perspective: 1000px;
+    height: 250px;
+    /* Buang margin-top: -250px supaya ia tidak ditarik terlalu tinggi */
+    margin-top: 0; 
+}
+/* 3D Carousel Container */
+.container {
+    position: relative;
+    width: 300px;
+    margin: 0 auto;
+    perspective: 1000px;
+    height: 250px;
+    margin-top: -250px; /* Tarik balik ke atas sedikit jika perlu */
+}
+
+/* 3D Carousel Container */
+.container {
+    position: relative;
+    width: 300px;
+    margin: 0 auto;
+    perspective: 1000px;
+    height: 250px;
+}
+
+.carousel {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d; 
+    animation: rotate360 30s infinite linear; /* Kelajuan putaran */
+}
+
+.carousel__face { 
+    position: absolute;
+    width: 300px;
+    height: 187px;
+    background-size: cover;
+    background-color: #fce4ec; /* Warna latar belakang pink */
+    box-shadow: inset 0 0 0 2000px rgba(212, 0, 106, 0.2); /* Tint pink */
+    display: flex;
+    border: 2px solid #fff; /* Bucu tajam */
+}
+
+.carousel__face span {
+    margin: auto;
+    font-family: 'Jersey 25', sans-serif;
+    font-size: 2rem;
+    color: white;
+}
+
+/* Transformasi 3D untuk 9 keping gambar */
+.carousel__face:nth-child(1) { transform: rotateY(0deg) translateZ(400px); }
+.carousel__face:nth-child(2) { transform: rotateY(40deg) translateZ(400px); }
+.carousel__face:nth-child(3) { transform: rotateY(80deg) translateZ(400px); }
+.carousel__face:nth-child(4) { transform: rotateY(120deg) translateZ(400px); }
+.carousel__face:nth-child(5) { transform: rotateY(160deg) translateZ(400px); }
+.carousel__face:nth-child(6) { transform: rotateY(200deg) translateZ(400px); }
+.carousel__face:nth-child(7) { transform: rotateY(240deg) translateZ(400px); }
+.carousel__face:nth-child(8) { transform: rotateY(280deg) translateZ(400px); }
+.carousel__face:nth-child(9) { transform: rotateY(320deg) translateZ(400px); }
+/* Styling asas untuk setiap muka carousel */
+.carousel__face { 
+    position: absolute;
+    width: 300px;
+    height: 187px;
+    background-size: cover;          /* Memastikan gambar memenuhi ruang */
+    background-position: center;     /* Memastikan gambar di tengah */
+    background-repeat: no-repeat;
+    border: 2px solid #fff;
+    backface-visibility: hidden;     /* Penting untuk kesan 3D */
+    box-shadow: inset 0 0 0 2000px rgba(212, 0, 106, 0.2); /* Tint pink sedia ada */
+}
+
+/* Masukkan laluan gambar anda di sini */
+.img1 { background-image: url('images/valen1.jpg'); }
+.img2 { background-image: url('images/valen2.jpg'); }
+.img3 { background-image: url('images/valen3.jpg'); }
+.img4 { background-image: url('images/valen4.jpg'); }
+.img5 { background-image: url('images/valen5.jpg'); }
+.img6 { background-image: url('images/valen6.jpg'); }
+.img7 { background-image: url('images/valen7.jpg'); }
+.img8 { background-image: url('images/valen8.jpg'); }
+.img9 { background-image: url('images/valen9.jpg'); }
+
+@keyframes rotate360 {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(-360deg); }
+}
+.intro-section {
+    background-color: #e9cab3; /* Warna latar belakang pink */
+    padding: 60px;
+    margin-top: 50px;
+}
+
+.intro-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.intro-img {
+    width: 400px;
+    height: 400px;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #D4006A;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.intro-text h2 {
+    font-family: 'Jersey 25', sans-serif;
+    font-size: 48px;
+    color: #FFF7DC;
+    margin-bottom: 20px;
+}
+
+.intro-text p {
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    line-height: 1.6;
+    font-size: 16px;
+    max-width: 500px;
+}
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+.intro-image-container {
+    width: 400px;
+    height: 400px;
+    background-image: url('images/petak.jpg'); /* TUKAR SINI */
+    background-size: cover;          /* Gambar akan memenuhi kotak */
+    background-position: center;     /* Gambar akan berada di tengah */
+    background-repeat: no-repeat;
+    border: 5px solid #fff;          /* Bingkai putih untuk nampak cantik */
+    flex-shrink: 0;
+}
+
+html {
+  height: auto;
+}
+
+body {
+  margin: 0;
+  padding: 24px 0 48px;
+  display: block;
+  background: #ffffff;
+  font-family: 'Nunito', 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+/* ── Scene ──────────────────────────────────────────────── */
+.scene {
+  position: relative;
+  width: 1100px;
+  height: 900px;
+  margin: 0 auto;
+}
+
+/* ── Headings ───────────────────────────────────────────── */
+.heading {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Fredoka One', 'Arial Black', sans-serif;
+  color: #e92b2b;
+  line-height: 1.05;
+  z-index: 10;
+}
+
+.heading span {
+  display: block;
+}
+
+.heading-personality {
+  top: 48px;
+  left: 28px;
+  font-size: 2.55rem;
+  letter-spacing: 0.05em;
+  transform: rotate(-4deg);
+}
+
+.heading-power {
+  top: 378px;
+  right: 42px;
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+  transform: rotate(3deg);
+}
+
+/* ── Cards – base ───────────────────────────────────────── */
+.card {
+  position: absolute;
+  border-radius: 3px;
+  box-shadow: 3px 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* Push-pin circle */
+.card-pin {
+  position: absolute;
+  top: -20px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    inset 0 1px 5px rgba(0, 0, 0, 0.18),
+    0 2px 5px rgba(0, 0, 0, 0.18);
+  z-index: 2;
+}
+
+/* ── Text cards ─────────────────────────────────────────── */
+.card-text {
+  border-style: solid;
+  border-width: 7px;
+  padding: 28px 22px 22px;
+}
+
+.card-text p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+/* Light pink text card */
+.theme-pink-light {
+  background: hsl(33, 47%, 75%);
+  border-color: #564328;
+}
+.theme-pink-light p {
+  color: #8c1a48;
+}
+
+/* Medium-dark pink text card */
+.theme-pink-mid {
+  background: #c8b196;
+  border-color: #5f3b19;
+}
+.theme-pink-mid p {
+  color: #6b0f35;
+}
+
+/* ── IMG cards ──────────────────────────────────────────── */
+.card-img {
+  border-style: solid;
+  border-width: 13px;
+  background: #fac1c0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-img-label {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.5em;
+  font-weight: 700;
+  color: #4b0b24;
+  opacity: 0.45;
+}
+.note-text {
+    padding: 20px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    color: #390b1d;
+}S
+
+.note-text h3 {
+    margin: 0 0 10px 0;
+    font-family: 'Jersey 25', sans-serif;
+}
+
+.note-text p {
+    font-size: 0.7rem;
+    line-height: 1.5;
+}
+/* IMG card colour themes */
+.theme-img-pink {
+  border-color: #e8837a;
+}
+
+.theme-img-green {
+  border-color: #5a3a27;
+  background: #e78f63;
+}
+
+/* ── Card positions ─────────────────────────────────────── */
+
+/* Large personality text card */
+.card-personality {
+  top: 88px;
+  left: 138px;
+  width: 438px;
+  transform: rotate(-5deg);
+  z-index: 2;
+}
+
+/* Small IMG card – top right */
+.card-img-top-right {
+  top: 14px;
+  right: 108px;
+  width: 196px;
+  height: 162px;
+  transform: rotate(9deg);
+  z-index: 3;
+}
+
+/* Power of the Light text card */
+.card-power {
+  top: 318px;
+  left: 292px;
+  width: 398px;
+  transform: rotate(-4deg);
+  z-index: 4;
+}
+
+/* IMG card – bottom left */
+.card-img-bottom-left {
+  top: 494px;
+  left: 10px;
+  width: 228px;
+  height: 210px;
+  transform: rotate(-8deg);
+  z-index: 1;
+}
+
+/* IMG card – bottom right (green) */
+.card-img-bottom-right {
+  top: 545px;
+  right: 52px;
+  width: 240px;
+  height: 220px;
+  transform: rotate(6deg);
+  z-index: 2;
+}
+.evolution-container {
+    display: flex;
+    width: 100%;
+}
+
+/* Ruang putih di kiri */
+.left-gap {
+    flex: 0 0 150px; /* Saiz gap putih (boleh ubah 150px mengikut kehendak) */
+    background: #ffffff;
+}
+
+/* Kandungan utama */
+.content-body {
+    flex: 1;
+    padding: 50px 50px 50px 0; /* Padding kanan untuk keseimbangan */
+}
+
+.evolution-container {
+    display: flex;
+    width: 100%;
+}
+
+/* Ruang putih di kiri */
+.left-gap {
+    flex: 0 0 200px; /* Lebar gap putih di kiri */
+    background: #ffffff;
+}
+
+/* Kandungan utama kini berada di kanan selepas gap */
+.content-body {
+    flex: 1; /* Mengambil ruang selebihnya di kanan */
+    padding-right: 50px;
+    padding-top: 50px;
+}
+
+/* Gaya kad evolution */
+.evolution-cards {
+    display: flex;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.evo-card {
+    background: #fde4f0;
+    padding: 20px;
+    width: 300px;
+    font-size: 14px;
+    color: #eec3d4;
+}
+
+.evo-card.middle {
+    background: #e7b8b4;
+    color: white;
+    margin-top: -30px;
+}
+.dropdown-container {
+    width: 100%;
+    max-width: 600px;
+    margin-top: 30px;
+}
+
+.dropdown {
+    margin-bottom: 10px;
+    padding: 20px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-family: 'Fredoka One', sans-serif;
+    color: #d3cbce;
+}
+
+/* Warna tema */
+.dropdown.yellow { background-color: #a36b33; }
+.dropdown.pink { background-color: #f36b04; }
+
+summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none; /* Membuang arrow default */
+    font-size: 1.2rem;
+}
+
+/* Menyembunyikan marker default */
+summary::-webkit-details-marker { display: none; }
+
+.dropdown p {
+    margin-top: 15px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    color: #080104;
+}
+
+/* Simbol + berubah jadi - apabila dibuka */
+details[open] summary span::before {
+    content: "-";
+}
+/* --- Evolution Section Styling --- */
+.evolution-main { max-width: 1366px; margin: 50px auto; }
+
+.evolution-title { 
+    font-family: 'Jersey 25', sans-serif; 
+    font-size: 48px; color: #9c5f22; margin-bottom: 20px; padding-left: 20px;
+}
+
+.evolution-subtitle { 
+    font-family: 'Poppins', sans-serif; font-size: 20px; color: #a37429; 
+    line-height: 1.6; max-width: 800px; margin-bottom: 40px; padding-left: 20px;
+}
+
+.cards-section { display: flex; gap: 20px; justify-content: center; padding: 0 20px; }
+
+.card-evo { 
+    flex: 0 0 400px; padding: 25px; display: flex; flex-direction: column; align-items: center;
+}
+
+.card-light { background-color: #c27d49; height: 600px; }
+.card-center { background-color: #dac390; height: 600px; }
+
+.star { 
+    width: 60px; height: 60px; background-color: #2c2204;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.card-center .star { background-color: #FEE2EF; }
+
+.card-text-evo { 
+    font-family: 'Poppins', sans-serif; font-size: 16px; color: #f0d7e4; 
+    margin-top: 20px; line-height: 1.6; 
+}
+
+.video-section-evo { 
+    width: 100%; 
+    height: 400px; 
+    background-color: #FEE2EF; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    margin-top: 40px;
+    overflow: hidden; /* Ini akan memotong bahagian yang terkeluar */
+    position: relative;
+}
+
+.video-section-evo iframe {
+    width: 100%;
+    height: 100%;
+    /* Kita buat iframe sedikit lebih besar daripada kotak untuk cover bar hitam */
+    transform: scale(1.1); 
+}
+/* Styling untuk Scroll Text Bawah */
+.scroll-text-bottom { 
+    width: 100%; 
+    overflow: hidden; 
+    white-space: nowrap; 
+    padding: 40px 0; /* Memberi ruang di antara dropdown dan footer/bawah */
+    background: transparent; 
+}
+
+.scroll-content-bottom { 
+    display: inline-block; 
+    animation: scroll-left 15s linear infinite; /* Menggunakan animasi yang sama */
+}
+
+.scroll-img-bottom { 
+    height: 20px; /* Saiz lebih besar sedikit jika mahu nampak lebih menonjol */
+    margin-right: 50px; 
+    vertical-align: middle;
+}
+
+@keyframes scroll-left { 
+    0% { transform: translateX(0); } 
+    100% { transform: translateX(-50%); } 
+}
+/* Footer */
+footer { 
+    text-align: center; padding: 40px; border-top: 1px solid #eee;
+    background: #fff; font-family: 'Poppins', sans-serif; 
+}
+.social-icons { display: flex; gap: 20px; justify-content: center; margin-top: 15px; }
+.social-icons a { text-decoration: none; color: #555; font-size: 14px; transition: 0.3s; }
+.social-icons a:hover { color: #D4006A; }
